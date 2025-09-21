@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}Feedback Portal{% endblock %}</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+  <!-- Optional: Fontawesome for social icons -->
+  <script src="https://kit.fontawesome.com/your-kit-id.js" crossorigin="anonymous" defer></script>
+</head>
+<body>
+  <header class="topbar">
+  <div class="container topbar-inner">
+    <div class="brand">
+      <a href="/" class="logo">Feedback Portal</a>
+    </div>
+    <nav class="topnav">
+      <a href="/">Home</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+
+      <!-- Login Dropdown -->
+      <div class="dropdown">
+        <button class="dropbtn">Login ▾</button>
+        <div class="dropdown-content">
+          <a href="/login">Student Login</a>
+          <a href="/admin/login">Admin Login</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Dark mode toggle -->
+    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+  <div id="page" class="page-container">
+    {% block content %}{% endblock %}
+  </div>
+
+  <footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- About -->
+    <div class="footer-col">
+      <h4>Feedback Portal</h4>
+      <p>Empowering students and teachers with a seamless feedback system for better learning outcomes.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/register">Student Register</a></li>
+        <li><a href="/login">Student Login</a></li>
+        <li><a href="/admin/login">Admin Login</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <p>Email: <a href="mailto:support@feedbackportal.com">support@feedbackportal.com</a></p>
+      <p>Phone: +91 98765 43210</p>
+      <div class="socials">
+        <a href="#"><i class="fa fa-twitter"></i></a>
+        <a href="#"><i class="fa fa-facebook"></i></a>
+        <a href="#"><i class="fa fa-linkedin"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      © {{ (config.SITE_YEAR if config is defined else '') or 2025 }} Feedback Portal — All rights reserved.
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Toasts container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+  <!-- Auto-show Flask flash messages (if any) -->
+   
+  <script>
+        function showToast(category, message) {
+            // Example toast implementation
+            let toast = document.createElement("div");
+            toast.className = "toast " + category;
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.remove(); }, 4000);
+        }
+    </script>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <script>
+                {% for (category, message) in messages %}
+                    showToast({{ category|tojson }}, {{ message|tojson }});
+                {% endfor %}
+            </script>
+        {% endif %}
+    {% endwith %}
+</body>
+</html>

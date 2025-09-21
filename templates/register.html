@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Register — Feedback Portal{% endblock %}
+{% block content %}
+<section class="auth container">
+  <div class="auth-card">
+    <h2>Create Student Account</h2>
+    <form method="POST" action="/register">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" type="text" name="name" required>
+
+      <label class="form-label">Email</label>
+      <input class="form-input" type="email" name="email" required>
+
+      <label class="form-label">Password</label>
+      <input class="form-input" type="password" name="password" required>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Register</button>
+        <a class="muted-link" href="/login">Already have an account?</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

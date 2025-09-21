@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="dashboard container">
+  <aside class="sidebar">
+    <div class="sidebar-head">Admin</div>
+    <nav class="sidebar-nav">
+      <a href="/admin/home" class="active">Home</a>
+      <a href="/admin/courses">View Courses</a>
+      <a href="/admin/view_feedback">View Feedback</a>
+      <a href="/admin/logs">Logs</a>
+      <a href="/admin/logout">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="dashboard-main">
+    <h2>Welcome Admin, manage courses and track student feedback.</h2>
+
+    <div class="admin-quick">
+      <a href="/admin/view_feedback" class="btn btn-primary">View All Feedback</a>
+      <a href="/admin/download_logs" class="btn btn-ghost">Download Logs</a>
+      <a href="/admin/courses/add" class="btn btn-outline">Add Course</a>
+    </div>
+
+    <div class="courses-grid">
+      {% for course in courses %}
+      <article class="course-card">
+        <h3>{{ course.course_name }}</h3>
+        <p class="muted">Faculty: {{ course.faculty_name or '—' }}</p>
+        <div class="course-meta">
+          <span>{{ course.enrolled or 0 }} students</span>
+          <a href="/admin/courses/{{ course.course_id }}" class="muted-link">Manage</a>
+        </div>
+      </article>
+      {% else %}
+        <p>No courses yet. Add new courses to get started.</p>
+      {% endfor %}
+    </div>
+  </main>
+</div>
+{% endblock %}

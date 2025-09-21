@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Submit Feedback{% endblock %}
+{% block content %}
+<div class="feedback-page container">
+  <aside class="sidebar">
+    <div class="sidebar-head">Student</div>
+    <nav class="sidebar-nav">
+      <a href="/student/home">Home</a>
+      <a href="/submit_feedback" class="active">Submit Feedback</a>
+      <a href="/completed_courses">Completed Courses</a>
+      <a href="/logout">Logout</a>
+    </nav>
+  </aside>
+
+  <main class="feedback-main">
+    <div class="form-card">
+      <h2>Submit Feedback</h2>
+      <form method="POST" action="/submit_feedback" id="feedbackForm">
+        
+        <!-- Course Dropdown -->
+        <label class="form-label">Course</label>
+        <select name="course_id" class="form-input" id="courseSelect" required>
+          <option value="">Select course</option>
+          {% for course in courses %}
+            <option value="{{ course.course_id }}" data-trainer="{{ course.trainer_name }}">
+              {{ course.course_name }}
+            </option>
+          {% endfor %}
+        </select>
+
+        <!-- Trainer -->
+        <label class="form-label">Trainer Name</label>
+        <input name="trainer_name" id="trainerInput" class="form-input" type="text" readonly required />
+
+        <!-- Ratings -->
+        <fieldset class="ratings-block">
+          <legend>Ratings (1 - 5)</legend>
+
+          <div class="rating-row">
+            <label>Overall Rating</label>
+            <div class="stars" data-input="overall_rating"></div>
+            <input type="hidden" name="overall_rating" value="5">
+          </div>
+
+          <div class="rating-row">
+            <label>Content Rating</label>
+            <div class="stars" data-input="content_rating"></div>
+            <input type="hidden" name="content_rating" value="5">
+          </div>
+
+          <div class="rating-row">
+            <label>Trainer Presentation</label>
+            <div class="stars" data-input="presentation_rating"></div>
+            <input type="hidden" name="presentation_rating" value="5">
+          </div>
+
+          <div class="rating-row">
+            <label>Participation Rating</label>
+            <div class="stars" data-input="participation_rating"></div>
+            <input type="hidden" name="participation_rating" value="5">
+          </div>
+        </fieldset>
+
+        <!-- Comments -->
+        <label class="form-label">Comments (optional)</label>
+        <textarea name="comments" class="form-input" rows="4"></textarea>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Submit Feedback</button>
+          <button class="btn btn-ghost" type="reset">Reset</button>
+        </div>
+      </form>
+    </div>
+  </main>
+</div>
+
+<!-- JS for star rating + trainer auto-fill -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // ⭐ Star rating
+  document.querySelectorAll(".stars").forEach(starContainer => {
+    const inputName = starContainer.getAttribute("data-input");
+    const hiddenInput = document.querySelector(`input[name="${inputName}"]`);
+
+    // create 5 stars
+    for (let i = 1; i <= 5; i++) {
+      const star = document.createElement("span");
+      star.innerHTML = "&#9733;"; // ★
+      star.classList.add("star");
+      star.dataset.value = i;
+
+      star.addEventListener("click", () => {
+        hiddenInput.value = i;
+        updateStars(starContainer, i);
+      });
+
+      starContainer.appendChild(star);
+    }
+
+    // default 5 stars
+    updateStars(starContainer, hiddenInput.value);
+  });
+
+  function updateStars(container, value) {
+    container.querySelectorAll(".star").forEach(star => {
+      star.classList.toggle("active", star.dataset.value <= value);
+    });
+  }
+
+  // 🎯 Auto-fill trainer name when selecting course
+  const courseSelect = document.getElementById("courseSelect");
+  const trainerInput = document.getElementById("trainerInput");
+
+  courseSelect.addEventListener("change", function () {
+    const trainer = this.options[this.selectedIndex].dataset.trainer || "";
+    trainerInput.value = trainer;
+  });
+});
+</script>
+
+<style>
+/* ⭐ star styling */
+.stars {
+  display: inline-flex;
+  cursor: pointer;
+  font-size: 1.3rem;
+  color: #d1d5db; /* gray-400 */
+}
+.stars .star.active {
+  color: #fbbf24; /* amber-400 */
+}
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6px 0;
+}
+.rating-row label {
+  flex: 1;
+}
+.rating-row .stars {
+  flex: 1;
+  text-align: right;
+}
+</style>
+{% endblock %}

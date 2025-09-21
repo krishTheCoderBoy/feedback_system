@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}All Feedback — Admin{% endblock %}
+{% block content %}
+<div class="container admin-feedback">
+  <div class="top-actions">
+    <a href="/admin/download_logs" class="btn btn-ghost">Download Logs</a>
+  </div>
+
+  <div class="table-wrap">
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Course</th>
+          <th>Trainer</th>
+          <th>Overall</th>
+          <th>Content</th>
+          <th>Presentation</th>
+          <th>Participation</th>
+          <th>Comments</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for fb in feedback %}
+        <tr>
+          <td>{{ fb.student.name }}</td>
+          <td>{{ fb.course.course_name }}</td>
+          <td>{{ fb.trainer_name }}</td>
+          <td>{{ fb.overall_rating }}</td>
+          <td>{{ fb.content_rating }}</td>
+          <td>{{ fb.presentation_rating }}</td>
+          <td>{{ fb.participation_rating }}</td>
+          <td>{{ fb.comments }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="8" class="muted">No feedback yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

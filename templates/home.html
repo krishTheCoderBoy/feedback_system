@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Home — Feedback Portal{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1><span id="typed"></span></h1>
+      <p class="lead">Quick, secure and insightful feedback collection for courses and trainers.</p>
+      <div class="hero-cta">
+        <a href="/login" class="btn btn-primary">Student Login</a>
+        <a href="/admin/login" class="btn btn-ghost">Admin Login</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <!-- Animated illustration using Lottie -->
+      <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_jcikwtux.json" background="transparent"
+        speed="1" style="width: 100%; height: 320px;" loop autoplay>
+      </lottie-player>
+    </div>
+
+    <!-- Lottie player script -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+  </div>
+</section>
+
+<section class="info-cards container">
+  <div class="cards-grid">
+    <article class="card">
+      <h3>Easy Feedback</h3>
+      <p>Students can submit feedback in minutes with a simple and intuitive form.</p>
+    </article>
+    <article class="card">
+      <h3>Secure & Private</h3>
+      <p>All responses are stored securely and accessed only by authorized admins.</p>
+    </article>
+    <article class="card">
+      <h3>Insightful Reports</h3>
+      <p>Admins get instant insights and downloadable logs for audits and analysis.</p>
+    </article>
+  </div>
+</section>
+<script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    new Typed("#typed", {
+      strings: [
+        "Your voice matters.",
+        "Improve your learning journey.",
+        "Share your feedback with ease."
+      ],
+      typeSpeed: 60,
+      backSpeed: 30,
+      loop: true
+    });
+  });
+</script>
+
+{% endblock %}
