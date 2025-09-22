@@ -55,4 +55,12 @@ def admin_logout():
     return redirect("/")
 
 
-# ---------------- View Feedback -------
+# ---------------- View Feedback ----------------
+@admin_bp.route("/admin/view_feedback", methods=["GET"])
+def view_feedback():
+    if "admin_id" not in session:
+        flash("⚠️ Please login first.", "warning")
+        return redirect("/admin/login")
+
+    feedbacks = Feedback.query.all()
+    return render_template("admin_feedback.html", feedback=feedbacks)

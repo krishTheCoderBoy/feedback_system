@@ -14,5 +14,10 @@ class Feedback(db.Model):
     participation_rating = db.Column(db.Integer, nullable=False)
     comments = db.Column(db.Text, nullable=True)
 
-    # ✅ Relationship to Course
+    # ✅ Relationship: link Feedback → Course
     course = db.relationship("Course", backref="feedbacks", lazy=True)
+
+    # ✅ Add unique constraint: (student_id + course_id) must be unique
+    __table_args__ = (
+        db.UniqueConstraint("student_id", "course_id", name="uix_student_course"),
+    )
