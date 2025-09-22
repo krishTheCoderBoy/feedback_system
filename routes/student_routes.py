@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, session, flash
+from werkzeug.security import generate_password_hash, check_password_hash
 from core.database import db
 from models.student import Student
 
@@ -14,8 +15,9 @@ def register():
         if Student.query.filter_by(email=email).first():
             flash("Email already exists.", "danger")
         else:
-            student = Student(name=name, email=email, password=password)
-            db.session.add(student)
+            hashed_password = generate_password_hash(password)
+            new_student = Student(name=name, email=email, password=hashed_password)
+            db.session.add(new_student)
             db.session.commit()
             flash("Registration successful! Please log in.", "success")
             return redirect("/login")
@@ -49,8 +51,8 @@ def login():
         email = request.form["email"]
         password = request.form["password"]
 
-        student = Student.query.filter_by(email=email, password=password).first()
-        if student:
+        student = Student.query.filter_by(email=email).first()
+        if student and check_password_hash(student.password, password):
             session["student_id"] = student.student_id
             return redirect("/student/home")   # ✅ send them to dashboard
         else:
