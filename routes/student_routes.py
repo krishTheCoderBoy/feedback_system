@@ -5,24 +5,29 @@ from models.student import Student
 
 student_bp = Blueprint("student", __name__)
 
+# ---------------- Register Student ----------------
 @student_bp.route("/register", methods=["GET", "POST"])
-def register():
+def register_student():
     if request.method == "POST":
-        name = request.form["name"]
-        email = request.form["email"]
+        name = request.form["name"].strip()
+        email = request.form["email"].lower().strip()
         password = request.form["password"]
 
+        # ❌ Block duplicate email
         if Student.query.filter_by(email=email).first():
-            flash("Email already exists.", "danger")
-        else:
-            hashed_password = generate_password_hash(password)
-            new_student = Student(name=name, email=email, password=hashed_password)
-            db.session.add(new_student)
-            db.session.commit()
-            flash("Registration successful! Please log in.", "success")
+            flash("⚠️ Email already exists. Please login instead.", "danger")
             return redirect("/login")
 
+        hashed_password = generate_password_hash(password)
+        student = Student(name=name, email=email, password=hashed_password)
+        db.session.add(student)
+        db.session.commit()
+
+        flash("✅ Registered successfully! Please login.", "success")
+        return redirect("/login")
+
     return render_template("register.html")
+
 
 @student_bp.route("/student/home")
 def student_home():
@@ -46,19 +51,23 @@ def student_home():
 
     return render_template("student_home.html", recent=feedbacks, completed=completed)
 @student_bp.route("/login", methods=["GET", "POST"])
-def login():
+def login_student():
     if request.method == "POST":
-        email = request.form["email"]
+        email = request.form["email"].lower().strip()
         password = request.form["password"]
 
         student = Student.query.filter_by(email=email).first()
+
+        # ✅ Strict check
         if student and check_password_hash(student.password, password):
             session["student_id"] = student.student_id
-            return redirect("/student/home")   # ✅ send them to dashboard
+            flash("👋 Welcome Student!", "success")
+            return redirect("/student/home")
         else:
-            flash("Invalid credentials", "danger")
+            flash("❌ Invalid email or password", "danger")
 
     return render_template("login.html")
+
 
 
 @student_bp.route("/logout")

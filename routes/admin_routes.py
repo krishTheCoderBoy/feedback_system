@@ -37,15 +37,15 @@ def login_admin():
 
         admin = Admin.query.filter_by(email=email).first()
 
+        # ✅ Check if email exists & password matches
         if admin and check_password_hash(admin.password, password):
             session["admin_id"] = admin.admin_id
             flash("👋 Welcome Admin!", "success")
             return redirect("/admin/view_feedback")
         else:
-            flash("❌ Invalid credentials", "danger")
+            flash("❌ Invalid email or password", "danger")
 
     return render_template("admin_login.html")
-
 
 # ---------------- Logout Admin ----------------
 @admin_bp.route("/admin/logout")

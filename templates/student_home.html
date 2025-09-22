@@ -48,7 +48,7 @@
                 <li>
                     <div>{{ c.course_name }}</div>
                     <div class="progress">
-                        <div class="progress-bar" style="width: { c.progress|int }">{{ c.progress|int }}%</div>
+                        <div class="progress-bar" style="width: {{ c.progress|int }}%">{{ c.progress|int }}%</div>
                     </div>
                 </li>
                 {% endfor %}
